@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ระบบติดตามงานซ่อมคอมพิวเตอร์ | Computer Repair Tracking System</title>
+  
+  <!-- Thai & Modern Fonts (Prompt & Sarabun) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- App Stylesheets (Subtle Glassmorphism + Kinetic Lines + Smooth Amenities) -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- 1. Global Simulation Disclaimer & Testing Controls Bar -->
+  <header class="simulation-disclaimer-banner">
+    <div class="sim-banner-left">
+      <span class="sim-tag">Frontend Simulation</span>
+      <span>ระบบติดตามงานซ่อมคอมพิวเตอร์ (Subtle Glass + Kinetic Lines)</span>
+    </div>
+    <div class="sim-banner-actions">
+      <!-- Role Switcher -->
+      <select id="global-role-select" class="role-switcher-select" onchange="App.switchRole(this.value)">
+        <option value="client">👤 บทบาท: ผู้แจ้งซ่อม / ลูกค้า</option>
+        <option value="technician">🔧 บทบาท: ช่างเทคนิคไอที (WFH)</option>
+        <option value="manager">👔 บทบาท: ผู้จัดการฝ่ายไอที</option>
+      </select>
+
+      <!-- Dual-Screen Toggle Button (NFR-01) -->
+      <button class="dual-screen-toggle-btn" onclick="App.toggleDualScreen()" title="จำลองการกางอุปกรณ์หน้าจอคู่ (iPhone Duo / Foldable)">
+        <span>📱</span>
+        <span>สลับโหมดหน้าจอคู่</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Kinetic Multi-Line Stream (Blue - Yellow - Red - Blue) -->
+  <div class="kinetic-stream-bar"></div>
+
+  <!-- 2. Device Wrapper (Phone / Tablet / Dual-Screen Simulator) -->
+  <div id="device-wrapper" class="device-wrapper">
+    
+    <!-- Ambient Luminous Glass Orbs (ฉากหลังเรืองแสงสร้างมิติการหักเหแสงผ่านกระจกฝ้า) -->
+    <div class="glass-ambient-orbs" aria-hidden="true">
+      <div class="glass-orb glass-orb-blue"></div>
+      <div class="glass-orb glass-orb-yellow"></div>
+      <div class="glass-orb glass-orb-red"></div>
+      <div class="glass-orb glass-orb-cyan"></div>
+    </div>
+    
+    <!-- App Header (Ultra Glassmorphism) -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="header-btn" onclick="App.navigateTo('login')" title="เข้าสู่ระบบ / สลับผู้ใช้">
+          ☰
+        </button>
+        <div class="header-title-wrapper">
+          <h1 id="header-title" class="header-title">ระบบติดตามงานซ่อม</h1>
+          <span id="header-role-sub" class="header-role-sub">👤 ผู้แจ้งซ่อม / ลูกค้า</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Quick Amenities Trigger in Header -->
+        <button class="header-btn" onclick="App.openAmenitiesModal('tracker')" title="สิ่งอำนวยความสะดวกด่วน (Smooth Amenities)">
+          ✨
+        </button>
+        <button class="header-btn notif-badge-btn" onclick="App.navigateTo('notifications')" title="การแจ้งเตือน">
+          🔔
+          <span class="notif-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="app-content">
+      <!-- Views will be dynamically injected here by UIRenderer -->
+    </main>
+
+    <!-- Floating Smooth Amenities Dock (สิ่งอำนวยความสะดวกที่ smooth) -->
+    <aside class="smooth-amenities-dock" id="smooth-amenities-dock" aria-label="แถบสิ่งอำนวยความสะดวกด่วน">
+      <div class="amenities-pill-container">
+        <button class="amenities-main-btn" onclick="App.openAmenitiesModal('tracker')" title="เปิดศูนย์สิ่งอำนวยความสะดวก (Smooth Amenities)">
+          <span>✨</span>
+          <span>สิ่งอำนวยความสะดวก</span>
+        </button>
+        <button class="amenities-mini-btn" onclick="App.openAmenitiesModal('tracker')" title="ติดตามสถานะด่วน">
+          🔍
+        </button>
+        <button class="amenities-mini-btn sos-btn" onclick="App.openAmenitiesModal('sos')" title="สายด่วนฉุกเฉิน WFH">
+          ⚡
+        </button>
+        <button class="amenities-mini-btn" onclick="App.openAmenitiesModal('diagnosis')" title="ประเมินอาการเบื้องต้น">
+          📋
+        </button>
+        <button class="amenities-mini-btn" onclick="App.openAmenitiesModal('pass')" title="บัตรรับเครื่องดิจิทัล">
+          🪪
+        </button>
+      </div>
+    </aside>
+
+    <!-- Bottom Navigation Bar (Mobile Touch Bar with Glass & Kinetic Line) -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <!-- Nav items populated dynamically based on active user role -->
+    </nav>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       SMOOTH AMENITIES DRAWER / MODAL (ศูนย์รวมสิ่งอำนวยความสะดวก)
+       ========================================================================== -->
+  <div id="amenities-modal" class="amenities-drawer-backdrop" onclick="App.handleAmenitiesBackdropClick(event)">
+    <div class="amenities-drawer" onclick="event.stopPropagation()">
+      <div class="amenities-drawer-handle" onclick="App.closeAmenitiesModal()"></div>
+      
+      <!-- Drawer Header -->
+      <div class="amenities-drawer-header">
+        <div class="amenities-title">
+          <span class="sparkle-icon">✨</span>
+          <span>สิ่งอำนวยความสะดวก (Smooth Amenities)</span>
+        </div>
+        <button class="header-btn" onclick="App.closeAmenitiesModal()" style="width: 32px; height: 32px;" title="ปิดหน้าต่าง">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tab Navigation Bar -->
+      <div class="amenities-tab-bar">
+        <button id="amenity-tab-tracker" class="amenities-tab-btn active" onclick="App.switchAmenitiesTab('tracker')">
+          <span>🔍</span>
+          <span>เช็กสถานะ</span>
+        </button>
+        <button id="amenity-tab-sos" class="amenities-tab-btn" onclick="App.switchAmenitiesTab('sos')">
+          <span>⚡</span>
+          <span>สายด่วน WFH</span>
+        </button>
+        <button id="amenity-tab-diagnosis" class="amenities-tab-btn" onclick="App.switchAmenitiesTab('diagnosis')">
+          <span>📋</span>
+          <span>เช็กอาการ</span>
+        </button>
+        <button id="amenity-tab-pass" class="amenities-tab-btn" onclick="App.switchAmenitiesTab('pass')">
+          <span>🪪</span>
+          <span>บัตรดิจิทัล</span>
+        </button>
+        <button id="amenity-tab-settings" class="amenities-tab-btn" onclick="App.switchAmenitiesTab('settings')">
+          <span>⚙️</span>
+          <span>โหมดสมูท</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Quick Status Tracker -->
+      <div id="amenity-content-tracker" class="amenities-tab-content">
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+          ค้นหาและตรวจสอบสถานะงานซ่อมแบบเรียลไทม์ได้ทันที:
+        </div>
+        
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <input type="text" id="quick-track-input" class="form-control" placeholder="พิมพ์ Ticket ID เช่น CR-2026-0001" style="font-size: 13px;" />
+          <button class="btn btn-primary btn-sm" onclick="App.handleQuickTrackSearch()" style="white-space: nowrap;">
+            ค้นหา
+          </button>
+        </div>
+
+        <div style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">
+          ⚡ แตะเพื่อดูงานล่าสุดทันที:
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+          <button class="filter-pill" onclick="App.quickTrackSelect('CR-2026-0001')">
+            <span style="color: var(--danger-color);">🔴</span> CR-2026-0001 (เปิดไม่ติด)
+          </button>
+          <button class="filter-pill" onclick="App.quickTrackSelect('CR-2026-0002')">
+            <span style="color: var(--yellow-color);">🟡</span> CR-2026-0002 (HDD เสีย)
+          </button>
+          <button class="filter-pill" onclick="App.quickTrackSelect('CR-2026-0003')">
+            <span style="color: var(--primary-color);">🔵</span> CR-2026-0003 (จอฟ้า)
+          </button>
+          <button class="filter-pill" onclick="App.quickTrackSelect('CR-2026-0004')">
+            <span style="color: #10B981;">🟢</span> CR-2026-0004 (เปลี่ยนคีย์บอร์ด)
+          </button>
+        </div>
+
+        <!-- Live Preview Card Inside Drawer -->
+        <div id="quick-track-preview" style="display: none;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Tab 2: SOS Emergency Helpline & Remote Video -->
+      <div id="amenity-content-sos" class="amenities-tab-content" style="display: none;">
+        <div style="background: linear-gradient(135deg, rgba(254, 242, 242, 0.9), rgba(255, 255, 255, 0.9)); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--danger-crimson); margin-bottom: 4px;">
+            <span>🚨</span>
+            <span>สายด่วนช่วยเหลือไอทีฉุกเฉิน (IT Emergency Helpline)</span>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-secondary);">
+            สำหรับคอมพิวเตอร์ที่ใช้งานในระบบสำคัญ (Critical SLA) หรือต้องการช่างเทคนิคช่วยวิเคราะห์ด่วนผ่านระบบ WFH
+          </div>
+        </div>
+
+        <div style="font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">
+          ช่างเทคนิคที่พร้อมให้บริการขณะนี้:
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;">
+          <div class="card" style="margin-bottom: 0; padding: 12px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="font-size: 26px;">👨‍🔧</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700;">ช่างสมศักดิ์ ชำนาญการ</div>
+                <div style="font-size: 11px; color: #10B981; font-weight: 600;">🟢 สแตนด์บาย WFH (Hardware/Power)</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="App.openVideoCallModal('CR-2026-0001'); App.closeAmenitiesModal();" style="padding: 4px 10px; font-size: 12px;">
+              วิดีโอคอล 📹
+            </button>
+          </div>
+
+          <div class="card" style="margin-bottom: 0; padding: 12px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="font-size: 26px;">👨‍💻</div>
+              <div>
+                <div style="font-size: 13.5px; font-weight: 700;">ช่างธนพล ซ่อมไว</div>
+                <div style="font-size: 11px; color: #10B981; font-weight: 600;">🟢 สแตนด์บาย WFH (SSD / Ultrabook)</div>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="App.openChat('CR-2026-0002'); App.closeAmenitiesModal();" style="padding: 4px 10px; font-size: 12px;">
+              แชตสด 💬
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-danger btn-block" onclick="App.triggerEmergencyHotline()">
+          📞 โทรสายด่วนฉุกเฉิน IT Hotline: 02-999-8888 (ต่อ 109)
+        </button>
+      </div>
+
+      <!-- Tab 3: Smart Self-Diagnosis Accordion -->
+      <div id="amenity-content-diagnosis" class="amenities-tab-content" style="display: none;">
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+          ประเมินอาการเบื้องต้นด้วยระบบวิเคราะห์อัตโนมัติ พร้อมประมาณการค่าใช้จ่ายและเวลาซ่อม:
+        </div>
+
+        <!-- Accordion 1 -->
+        <div class="amenity-accordion-item" id="diag-item-1">
+          <div class="amenity-accordion-header" onclick="App.toggleDiagnosisAccordion(1)">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span>💻</span>
+              <span>1. เปิดเครื่องไม่ติด / ไฟไม่เข้า / ไม่มีเสียง</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="amenity-accordion-body">
+            <p><strong>สาเหตุที่เป็นไปได้สูง:</strong> ชุด Adaptor เสีย, ภาคจ่ายไฟบนเมนบอร์ด (PWM) ช็อต, หรือแบตเตอรี่เสื่อม</p>
+            <div style="margin: 8px 0; font-size: 12px; background: rgba(239, 246, 255, 0.8); padding: 8px; border-radius: 6px;">
+              ⏱️ <strong>SLA ประมาณการ:</strong> 4 - 8 ชั่วโมง<br>
+              💰 <strong>งบประมาณประเมิน:</strong> 850 - 1,800 บาท
+            </div>
+            <button class="btn btn-primary btn-block btn-sm" onclick="App.applyDiagnosisToTicket('เปิดไม่ติด ไฟไม่เข้า เมนบอร์ดช็อต'); App.closeAmenitiesModal();">
+              ➕ นำอาการนี้ไปแจ้งซ่อมทันที
+            </button>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="amenity-accordion-item" id="diag-item-2">
+          <div class="amenity-accordion-header" onclick="App.toggleDiagnosisAccordion(2)">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span>🖥️</span>
+              <span>2. หน้าจอฟ้า (BSOD) / รีสตาร์ตเอง</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="amenity-accordion-body">
+            <p><strong>สาเหตุที่เป็นไปได้สูง:</strong> RAM เสียหรือหลวม, SSD เกิด Bad Block, หรือ Driver อุปกรณ์ขัดแย้ง</p>
+            <div style="margin: 8px 0; font-size: 12px; background: rgba(239, 246, 255, 0.8); padding: 8px; border-radius: 6px;">
+              ⏱️ <strong>SLA ประมาณการ:</strong> 2 - 4 ชั่วโมง<br>
+              💰 <strong>งบประมาณประเมิน:</strong> 400 - 1,500 บาท
+            </div>
+            <button class="btn btn-primary btn-block btn-sm" onclick="App.applyDiagnosisToTicket('จอฟ้า BSOD เครื่องค้างและรีสตาร์ตเองบ่อย'); App.closeAmenitiesModal();">
+              ➕ นำอาการนี้ไปแจ้งซ่อมทันที
+            </button>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="amenity-accordion-item" id="diag-item-3">
+          <div class="amenity-accordion-header" onclick="App.toggleDiagnosisAccordion(3)">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span>🌡️</span>
+              <span>3. เครื่องร้อนจัด / พัดลมดัง / ทำงานช้า</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </div>
+          <div class="amenity-accordion-body">
+            <p><strong>สาเหตุที่เป็นไปได้สูง:</strong> ซิลิโคนระบายความร้อนแห้ง, ฝุ่นอุดตันช่องลม, หรือพัดลมเสีย</p>
+            <div style="margin: 8px 0; font-size: 12px; background: rgba(239, 246, 255, 0.8); padding: 8px; border-radius: 6px;">
+              ⏱️ <strong>SLA ประมาณการ:</strong> 2 ชั่วโมง<br>
+              💰 <strong>งบประมาณประเมิน:</strong> 350 - 650 บาท
+            </div>
+            <button class="btn btn-primary btn-block btn-sm" onclick="App.applyDiagnosisToTicket('เครื่องร้อนจัด พัดลมหมุนเสียงดังและทำงานกระตุก'); App.closeAmenitiesModal();">
+              ➕ นำอาการนี้ไปแจ้งซ่อมทันที
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Digital Repair Pass & Slip -->
+      <div id="amenity-content-pass" class="amenities-tab-content" style="display: none;">
+        <div class="digital-repair-pass">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span class="ticket-id" id="pass-ticket-id">CR-2026-0001</span>
+            <span class="badge badge-inspecting">กำลังตรวจเช็ก</span>
+          </div>
+          
+          <div style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 2px;">
+            บัตรรับเครื่องซ่อมดิจิทัล (Digital Repair Pass)
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+            ใช้แสดงต่อช่างเทคนิคเมื่อนำเครื่องเข้าส่งมอบหรือรับเครื่องคืน
+          </div>
+
+          <!-- Glass QR Card -->
+          <div class="qr-code-box">
+            <div class="mock-qr-pattern"></div>
+          </div>
+
+          <div style="text-align: center; font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;">
+            อุปกรณ์: <strong>Dell Latitude 5420</strong><br>
+            ผู้แจ้ง: <strong>สมชาย สายชล</strong> (081-234-5678)
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary btn-sm" onclick="App.copyPassToken('CR-2026-0001')">
+              📋 คัดลอกรหัสบัตร
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="App.simulatePrintPass('CR-2026-0001')">
+              🖨️ จำลองพิมพ์ Slip
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Smooth Motion & Glass Settings -->
+      <div id="amenity-content-settings" class="amenities-tab-content" style="display: none;">
+        <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+          ปรับแต่งสไตล์และความนุ่มนวลของส่วนต่อประสาน (UI Smoothness & Motion Controller):
+        </div>
+
+        <div class="card" style="margin-bottom: 12px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 13.5px; font-weight: 700;">เส้นพลังงาน Kinetic Lines</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">เปิด/ปิดแอนิเมชันเส้นแสงเลเซอร์วิ่งรอบการ์ด</div>
+            </div>
+            <input type="checkbox" id="setting-kinetic-toggle" checked onchange="App.toggleKineticLines(this.checked)" style="width: 20px; height: 20px; accent-color: var(--primary-color);" />
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 12px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 13.5px; font-weight: 700;">ระดับความใส Subtle Glassmorphism</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">ปรับความเบลอของแผ่นกระจก (Blur Effect)</div>
+            </div>
+            <select class="form-select" style="width: auto; min-height: 36px; padding: 4px 8px; font-size: 12px;" onchange="App.changeGlassmorphismBlur(this.value)">
+              <option value="subtle">Subtle Glass (มาตรฐาน)</option>
+              <option value="vivid">Vivid Frost (เบลอเข้ม)</option>
+              <option value="minimal">Minimal Clear (เรียบคม)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 12px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-size: 13.5px; font-weight: 700;">การตอบสนองแบบ Smooth Haptic Feedback</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">จำลองการสั่นและสัมผัสแบบลื่นไหลเมื่อกดปุ่ม</div>
+            </div>
+            <input type="checkbox" id="setting-haptic-toggle" checked onchange="App.toggleHapticFeedback(this.checked)" style="width: 20px; height: 20px; accent-color: var(--primary-color);" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-sm" onclick="App.showToast('บันทึกการตั้งค่า Smooth & Kinetic สำเร็จ', 'success'); App.closeAmenitiesModal();">
+          บันทึกการตั้งค่า
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: MFA Verification Modal (NFR-03) -->
+  <div id="mfa-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div style="text-align: center; margin-bottom: 16px;">
+        <div style="font-size: 40px; margin-bottom: 6px;">🔐</div>
+        <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark);">ยืนยันตัวตน MFA (Remote / WFH)</h3>
+        <p style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">
+          กรุณากรอกรหัสความปลอดภัย 6 หลักจาก SMS หรือ Authenticator App
+        </p>
+      </div>
+
+      <div class="form-group" style="text-align: center;">
+        <input type="text" id="mfa-otp-input" class="form-control" maxlength="6" 
+          placeholder="0 0 0 0 0 0" 
+          style="letter-spacing: 10px; font-size: 24px; text-align: center; font-weight: 700; height: 50px;" 
+          value="123456" />
+        <div class="form-hint" style="text-align: center; margin-top: 6px;">
+          รหัสทดสอบโหมดจำลอง: <strong>123456</strong>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top: 20px;">
+        <button type="button" class="btn btn-secondary" onclick="App.closeMfaModal()">
+          ยกเลิก
+        </button>
+        <button type="button" class="btn btn-primary" onclick="App.verifyMfaInput()">
+          ยืนยันรหัส OTP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Video Call Simulation Modal (FR-07) -->
+  <div id="video-call-modal" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 480px; background: rgba(15, 23, 42, 0.95); backdrop-filter: var(--glass-blur-lg); color: white; border: 1px solid rgba(255, 255, 255, 0.15);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <div style="font-size: 11px; color: #94A3B8;">วิดีโอคอลสอบถามอาการระยะไกล (FR-07)</div>
+          <div id="video-call-ticket" style="font-size: 14px; font-weight: 700; color: #60A5FA;">CR-2026-0001</div>
+        </div>
+        <span class="badge badge-priority-high">🔴 LIVE SIMULATION</span>
+      </div>
+
+      <!-- Video Feed Simulator with Subtle Dark Glass Frame -->
+      <div style="width: 100%; height: 260px; background: #1E293B; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 16px; overflow: hidden;">
+        <div style="font-size: 56px; margin-bottom: 8px;">👨‍🔧</div>
+        <div style="font-weight: 700; font-size: 14px;">ช่างสมศักดิ์ ชำนาญการ</div>
+        <div style="font-size: 11.5px; color: #94A3B8;">กำลังถ่ายทอดสดภาพเมนบอร์ดและจุดไฟช็อต</div>
+        
+        <!-- Small Camera Picture-in-Picture -->
+        <div style="position: absolute; bottom: 12px; right: 12px; width: 84px; height: 105px; background: rgba(30, 41, 59, 0.9); border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.8); display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);">
+          👨‍💼
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 14px;">
+        <button class="header-btn" style="background: rgba(51, 65, 85, 0.8); color: white; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="App.showToast('เปิด/ปิดไมโครโฟน (จำลอง)', 'info')">
+          🎤
+        </button>
+        <button class="header-btn" style="background: rgba(51, 65, 85, 0.8); color: white; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.2);" onclick="App.showToast('เปิด/ปิดกล้อง (จำลอง)', 'info')">
+          📷
+        </button>
+        <button class="header-btn" style="background: var(--danger-color); color: white; width: 44px; height: 44px; border: none; box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);" onclick="App.closeVideoCallModal()">
+          📞
+        </button>
+      </div>
+
+      <button class="btn btn-secondary btn-block btn-sm" onclick="App.closeVideoCallModal()">
+        สิ้นสุดการโทร
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/mockData.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/uiRenderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

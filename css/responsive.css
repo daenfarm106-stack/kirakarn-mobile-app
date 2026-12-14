@@ -1,0 +1,196 @@
+/* ==========================================================================
+   responsive.css - Mobile-first Breakpoints & Dual-Screen (NFR-01)
+   Style: Subtle Glassmorphism + Kinetic Lines
+   ========================================================================== */
+
+/* 1. Standard Mobile View (< 640px) */
+@media (max-width: 639px) {
+  .device-wrapper {
+    max-width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .smooth-amenities-dock {
+    width: calc(100% - 20px);
+    max-width: 100%;
+    bottom: calc(var(--bottom-nav-height) + 8px);
+  }
+
+  .amenities-pill-container {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+
+  .amenities-main-btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+}
+
+/* 2. Tablet View (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .device-wrapper {
+    max-width: 580px;
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-height: 850px;
+  }
+}
+
+/* 3. Desktop View (>= 1024px) */
+@media (min-width: 1024px) {
+  body {
+    padding: 24px 0;
+  }
+
+  /* Desktop frame simulator for mobile web testing */
+  .device-wrapper:not(.dual-screen-active) {
+    max-width: 480px;
+    border-radius: 36px;
+    border: 8px solid rgba(30, 41, 59, 0.95);
+    box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    min-height: 860px;
+    margin: 10px auto;
+  }
+}
+
+/* ==========================================================================
+   4. DUAL-SCREEN / FOLDABLE MODE (NFR-01 & Design.md Section 6.3)
+   จำลองโหมดหน้าจอคู่ (เช่น iPhone Duo / Surface Duo / Foldable Devices)
+   กางออกเป็น Dual-View: ซ้ายเป็นรายการ Ticket และ ขวาเป็นรายละเอียดงาน
+   ========================================================================== */
+
+.device-wrapper.dual-screen-active {
+  max-width: 1020px !important;
+  width: 95% !important;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  border: 4px solid #1E293B;
+  min-height: 820px;
+  background: var(--glass-bg-solid);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+.dual-screen-container {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Screen A (Left Pane) */
+.dual-pane-left {
+  flex: 1;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.85);
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(241, 245, 249, 0.45) 100%);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  overflow-y: auto;
+  max-height: 750px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Physical Hinge Visual Simulator with Kinetic Flow Divider */
+.dual-hinge-bar {
+  width: 14px;
+  background: linear-gradient(90deg, #334155, #1E293B, #334155);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.6);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  overflow: hidden;
+}
+
+/* Kinetic light line traveling along hinge */
+.dual-hinge-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--kinetic-line-multi);
+  background-size: 100% 200%;
+  animation: kineticStream 3s linear infinite;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+}
+
+.dual-hinge-indicator {
+  width: 4px;
+  height: 44px;
+  background: #E2E8F0;
+  border-radius: var(--radius-full);
+  z-index: 2;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+/* Screen B (Right Pane) */
+.dual-pane-right {
+  flex: 1.25;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.52) 100%);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  overflow-y: auto;
+  max-height: 750px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dual-pane-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary-color);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--primary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dual-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.dual-empty-icon {
+  font-size: 52px;
+  margin-bottom: 12px;
+  color: #94A3B8;
+  animation: kineticFloatSmooth 3s infinite;
+}
+
+/* Media query for Dual Screen layout collapse on narrow screens */
+@media (max-width: 768px) {
+  .device-wrapper.dual-screen-active {
+    max-width: 100% !important;
+  }
+  
+  .dual-screen-container {
+    flex-direction: column;
+  }
+
+  .dual-hinge-bar {
+    width: 100%;
+    height: 10px;
+  }
+}

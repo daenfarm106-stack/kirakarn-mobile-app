@@ -1,0 +1,1409 @@
+/* ==========================================================================
+   components.css - UI Components, Cards, Wizard, Forms, Timeline, Modals
+   Style: Ultra-Deep Glassmorphism + Kinetic Lines (เพิ่มความเป็นกระจกเต็มขั้น)
+   Colors: ขาว (White) - น้ำเงิน (Blue) - เหลือง (Yellow) - แดง (Red)
+   พร้อมระบบ Smooth Amenities (สิ่งอำนวยความสะดวกแบบลื่นไหล)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. SIMULATION NOTICE (Deep Amber Frosted Glass)
+   ========================================================================== */
+.simulation-notice {
+  background: rgba(255, 251, 235, 0.65);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  border-left: 5px solid var(--yellow-color);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #78350F;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.simulation-notice::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--kinetic-line-yellow);
+  opacity: 0.7;
+}
+
+.simulation-notice strong {
+  display: block;
+  color: #92400E;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. CARDS (Ultra-Deep Frosted Glass Panels with High Refraction & Specular Highlights)
+   ========================================================================== */
+.card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  border: var(--glass-border);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal glass light reflection sheen */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 100%);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 20px 48px -4px rgba(37, 99, 235, 0.16), inset 0 2px 2px 0 rgba(255, 255, 255, 1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+/* Ticket Cards with Deep Frosted Glass & Kinetic Leading Edge */
+.ticket-card {
+  cursor: pointer;
+  position: relative;
+  border-left: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.48) 100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--glass-shadow);
+  padding-left: 20px;
+  transition: var(--transition-smooth);
+}
+
+/* Kinetic Line Accent on Left Edge */
+.ticket-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--kinetic-line-blue);
+  background-size: 100% 200%;
+  animation: kineticStream 4s ease infinite;
+  border-top-left-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-lg);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+  z-index: 3;
+}
+
+.ticket-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.65) 100%);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 22px 50px -4px rgba(37, 99, 235, 0.24), inset 0 2px 2px 0 rgba(255, 255, 255, 1);
+}
+
+.ticket-card:active {
+  transform: scale(0.985);
+}
+
+/* Red Kinetic Line for Urgent Tickets */
+.ticket-card.priority-high::before {
+  background: var(--kinetic-line-red);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.7);
+  animation: kineticStream 2.5s ease infinite;
+}
+
+.ticket-card.priority-high {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(254, 226, 226, 0.45) 100%);
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* Yellow Kinetic Line for Medium / Quotation Waiting Tickets */
+.ticket-card.priority-medium::before,
+.ticket-card.status-waiting-quote::before {
+  background: var(--kinetic-line-yellow);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+  animation: kineticStream 3s ease infinite;
+}
+
+.ticket-card.priority-medium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(254, 243, 199, 0.45) 100%);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.ticket-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.ticket-id {
+  font-family: monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ticket-device {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.ticket-issue {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+  position: relative;
+  z-index: 2;
+}
+
+.ticket-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px dashed rgba(203, 213, 225, 0.9);
+  padding-top: 8px;
+  margin-top: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   3. BADGES (High-Refraction Frosted Badges)
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.badge-received { 
+  background: rgba(226, 232, 240, 0.6); 
+  color: var(--status-received); 
+  border-color: rgba(255, 255, 255, 0.8);
+}
+.badge-inspecting { 
+  background: rgba(219, 234, 254, 0.65); 
+  color: var(--primary-color); 
+  border-color: rgba(147, 197, 253, 0.8);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.badge-waiting-parts { 
+  background: rgba(254, 243, 199, 0.65); 
+  color: var(--yellow-dark); 
+  border-color: rgba(252, 211, 77, 0.8);
+}
+.badge-waiting-quote { 
+  background: rgba(254, 240, 138, 0.65); 
+  color: #854D0E; 
+  border-color: rgba(250, 204, 21, 0.8);
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.badge-repairing { 
+  background: rgba(219, 234, 254, 0.7); 
+  color: #1D4ED8; 
+  border-color: rgba(96, 165, 250, 0.8);
+}
+.badge-completed { 
+  background: rgba(209, 250, 229, 0.65); 
+  color: #065F46; 
+  border-color: rgba(110, 231, 183, 0.8);
+}
+.badge-closed { 
+  background: rgba(241, 245, 249, 0.6); 
+  color: var(--status-closed); 
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Priority Badges */
+.badge-priority-high { 
+  background: rgba(254, 226, 226, 0.75); 
+  color: var(--danger-color); 
+  border-color: rgba(248, 113, 113, 0.7);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  animation: kineticPulseLine 2s infinite;
+}
+.badge-priority-medium { 
+  background: rgba(254, 243, 199, 0.75); 
+  color: var(--yellow-dark); 
+  border-color: rgba(251, 191, 36, 0.7);
+}
+.badge-priority-normal { 
+  background: rgba(239, 246, 255, 0.75); 
+  color: var(--primary-color); 
+  border-color: rgba(147, 197, 253, 0.7);
+}
+
+.badge-sla-warning { 
+  background: rgba(254, 243, 199, 0.8); 
+  color: #B45309; 
+  border-color: rgba(245, 158, 11, 0.7);
+}
+.badge-sla-violated { 
+  background: rgba(254, 226, 226, 0.8); 
+  color: #B91C1C; 
+  font-weight: 700; 
+  border-color: rgba(239, 68, 68, 0.8);
+  animation: kineticGlowRed 1.8s infinite; 
+}
+
+/* ==========================================================================
+   4. STAT GRID & STAT CARDS (Frosted Glass Panels with Top Sheen)
+   ========================================================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--kinetic-line-blue);
+  opacity: 0.8;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 100%);
+  box-shadow: 0 18px 40px -4px rgba(37, 99, 235, 0.18), inset 0 2px 2px rgba(255, 255, 255, 1);
+}
+
+.stat-title {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.stat-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   5. BUTTONS (Touch Friendly, Frosted Glass & Vibrant Key Actions)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Blue Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), #1D4ED8);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-electric), var(--primary-color));
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+/* Yellow / Warning Button */
+.btn-warning {
+  background: linear-gradient(135deg, var(--yellow-color), var(--yellow-dark));
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, var(--yellow-bright), var(--yellow-color));
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Red / Danger Button */
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger-color), var(--danger-crimson));
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #F87171, var(--danger-color));
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Frosted Glass Secondary Button */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-main);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--primary-electric);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.15), inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  color: var(--text-main);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #34D399, #10B981);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-group .btn {
+  flex: 1;
+}
+
+/* ==========================================================================
+   6. FORM CONTROLS & VALIDATION (Frosted Glass Inputs & Specular Bevel)
+   ========================================================================== */
+.form-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-label .req {
+  color: var(--danger-color);
+  margin-left: 2px;
+}
+
+.form-control,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  min-height: 44px;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--primary-electric);
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.form-control.input-error,
+.form-select.input-error,
+.form-textarea.input-error {
+  border-color: var(--danger-color);
+  background: rgba(254, 242, 242, 0.75);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.error-message {
+  color: var(--danger-color);
+  font-size: 12px;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.form-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Priority Radio Selector */
+.priority-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.priority-option {
+  position: relative;
+}
+
+.priority-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.priority-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: var(--transition-smooth);
+  min-height: 48px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.priority-option input:checked + .priority-card {
+  border-color: var(--primary-color);
+  background: rgba(239, 246, 255, 0.85);
+  color: var(--primary-color);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.3), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.priority-option.urgent-high input:checked + .priority-card {
+  border-color: var(--danger-color);
+  background: rgba(254, 242, 242, 0.88);
+  color: var(--danger-color);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.35), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* File Upload Component */
+.file-upload-box {
+  border: 2px dashed rgba(147, 197, 253, 0.8);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(239, 246, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: var(--transition-smooth);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.file-upload-box:hover {
+  border-color: var(--primary-color);
+  background: rgba(239, 246, 255, 0.75);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+}
+
+.file-upload-icon {
+  font-size: 30px;
+  color: var(--primary-color);
+  margin-bottom: 6px;
+}
+
+.file-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(219, 234, 254, 0.75);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  margin-top: 10px;
+  border: 1px solid rgba(147, 197, 253, 0.7);
+}
+
+/* ==========================================================================
+   7. STEP WIZARD COMPONENT (with Kinetic Flowing Energy Track)
+   ========================================================================== */
+.wizard-header {
+  margin-bottom: 22px;
+}
+
+.wizard-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+/* Kinetic Track linking wizard steps */
+.wizard-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 14%;
+  right: 14%;
+  height: 3px;
+  background: rgba(203, 213, 225, 0.6);
+  z-index: 1;
+}
+
+.wizard-step-node {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.wizard-step-node.active {
+  background: var(--primary-color);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  animation: kineticGlowRing 2s infinite;
+}
+
+.wizard-step-node.completed {
+  background: var(--primary-color);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #FFFFFF;
+}
+
+.wizard-step-title {
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   8. VERTICAL STATUS TIMELINE (with Kinetic Stream Line)
+   ========================================================================== */
+.status-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 32px;
+  margin: 18px 0;
+}
+
+/* Kinetic Track for Timeline */
+.status-timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 20px;
+  left: 12px;
+  width: 2.5px;
+  background: linear-gradient(180deg, #2563EB, #F59E0B, #CBD5E1);
+  background-size: 100% 200%;
+  animation: kineticStream 4s linear infinite;
+}
+
+.timeline-step {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-indicator {
+  position: absolute;
+  left: -32px;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  z-index: 2;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+  transition: var(--transition-smooth);
+}
+
+.timeline-step.done .timeline-indicator {
+  background: var(--primary-color);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: white;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+}
+
+.timeline-step.active .timeline-indicator {
+  background: var(--yellow-color);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: white;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.7);
+  animation: kineticGlowYellow 2s infinite;
+}
+
+.timeline-content h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.timeline-content p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   9. QR CODE & DIGITAL PASS (Holographic Frosted Glass Pass)
+   ========================================================================== */
+.digital-repair-pass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(239, 246, 255, 0.55) 100%);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: var(--glass-shadow-lg), 0 0 25px rgba(37, 99, 235, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.digital-repair-pass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kinetic-line-multi);
+  background-size: 200% 100%;
+  animation: kineticStream var(--kinetic-speed) linear infinite;
+}
+
+.qr-code-box {
+  width: 140px;
+  height: 140px;
+  margin: 14px auto;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.mock-qr-pattern {
+  width: 100%;
+  height: 100%;
+  background: repeating-conic-gradient(#000 0% 25%, #fff 0% 50%) 50% / 18px 18px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.mock-qr-pattern::after {
+  content: 'QR PASS';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--primary-color);
+  color: #fff;
+  padding: 2px 6px;
+  font-weight: 800;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   10. STAR RATING (Solar Yellow Kinetic Bounce & Glow)
+   ========================================================================== */
+.star-rating-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 34px;
+  color: rgba(203, 213, 225, 0.8);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), color 0.2s;
+}
+
+.star-btn.active,
+.star-btn:hover {
+  color: var(--yellow-color);
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.7));
+}
+
+/* ==========================================================================
+   11. QUOTATION BREAKDOWN TABLE (Frosted Glass Table)
+   ========================================================================== */
+.quotation-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+  margin: 14px 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+}
+
+.quotation-table th,
+.quotation-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.quotation-table th {
+  text-align: left;
+  background: rgba(241, 245, 249, 0.75);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.quotation-total-row {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  background: rgba(239, 246, 255, 0.85);
+}
+
+/* ==========================================================================
+   12. CHAT & VIDEO CALL (Frosted Glass Chat & Dark Tech Glass Call)
+   ========================================================================== */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 390px;
+  background: rgba(248, 250, 252, 0.65);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  border: var(--glass-border);
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+}
+
+.chat-history {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-bubble {
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  line-height: 1.45;
+  position: relative;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.chat-bubble.tech {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--text-main);
+  border-bottom-left-radius: 3px;
+}
+
+.chat-bubble.client {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-electric));
+  color: #FFFFFF;
+  border-bottom-right-radius: 3px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.chat-meta {
+  font-size: 10px;
+  opacity: 0.75;
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chat-input-bar {
+  display: flex;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  gap: 8px;
+}
+
+/* ==========================================================================
+   13. TOAST NOTIFICATION (Frosted Glass Toast with Kinetic Line)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 420px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: smoothToastDown 0.35s var(--ease-spring);
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--kinetic-line-multi);
+  background-size: 200% 100%;
+  animation: kineticStream 2.5s linear infinite;
+}
+
+.toast.toast-warning {
+  border-left: 4.5px solid var(--yellow-color);
+}
+
+.toast.toast-success {
+  border-left: 4.5px solid #10B981;
+}
+
+@keyframes smoothToastDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   14. MODAL DIALOGS (Frosted Glass Overlay & Heavy Glass Cards)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 13, 26, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 2000;
+  animation: smoothBackdropFade 0.25s ease-out;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(36px) saturate(230%);
+  -webkit-backdrop-filter: blur(36px) saturate(230%);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  max-width: 440px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.4), inset 0 2px 2px rgba(255, 255, 255, 1);
+  animation: smoothModalScale 0.25s var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kinetic-line-multi);
+  background-size: 200% 100%;
+  animation: kineticStream var(--kinetic-speed) linear infinite;
+}
+
+@keyframes smoothBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes smoothModalScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   15. SMOOTH AMENITIES DRAWER & TABS SYSTEM (Frosted Glass Bottom Sheet)
+   ========================================================================== */
+.amenities-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 13, 26, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2050;
+  animation: smoothBackdropFade 0.25s ease-out;
+}
+
+.amenities-drawer-backdrop.active {
+  display: flex;
+}
+
+.amenities-drawer {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(36px) saturate(230%);
+  -webkit-backdrop-filter: blur(36px) saturate(230%);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-bottom: none;
+  width: 100%;
+  max-width: var(--max-app-width);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -25px 60px rgba(0, 0, 0, 0.35), inset 0 2px 2px rgba(255, 255, 255, 1);
+  animation: smoothDrawerSlideUp 0.35s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes smoothDrawerSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.amenities-drawer-handle {
+  width: 44px;
+  height: 4px;
+  background: rgba(203, 213, 225, 0.9);
+  border-radius: var(--radius-full);
+  margin: 12px auto 6px auto;
+  cursor: pointer;
+}
+
+.amenities-drawer-header {
+  padding: 12px 20px 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.amenities-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amenities-title .sparkle-icon {
+  font-size: 18px;
+  animation: kineticPulseLine 2s infinite;
+}
+
+/* Smooth Tab Bar inside Amenities Drawer */
+.amenities-tab-bar {
+  display: flex;
+  background: rgba(241, 245, 249, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin: 14px 18px 8px 18px;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.amenities-tab-btn {
+  flex: 1;
+  min-width: 72px;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.amenities-tab-btn.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-color);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.amenities-tab-content {
+  flex: 1;
+  padding: 16px 18px 24px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Accordion Component for Self-Diagnosis Amenity */
+.amenity-accordion-item {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.amenity-accordion-header {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(248, 250, 252, 0.6);
+  transition: var(--transition-smooth);
+}
+
+.amenity-accordion-header:hover {
+  background: rgba(239, 246, 255, 0.8);
+}
+
+.amenity-accordion-body {
+  padding: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  display: none;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.amenity-accordion-item.open .amenity-accordion-body {
+  display: block;
+}
+
+.amenity-accordion-item.open .accordion-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-arrow {
+  transition: transform 0.25s var(--ease-spring);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Quick Filter Pills on Dashboard */
+.filter-pills-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px 0;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 8px;
+}
+
+.filter-pill {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.filter-pill:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--primary-electric);
+  color: var(--primary-color);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15), inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+.filter-pill.active {
+  background: var(--primary-color);
+  color: #FFFFFF;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Quick Amenities Ribbon on User Dashboard */
+.amenities-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.amenity-ribbon-btn {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  padding: 10px 4px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+}
+
+.amenity-ribbon-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--primary-electric);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22), inset 0 2px 2px rgba(255, 255, 255, 1);
+}
+
+.amenity-ribbon-btn:active {
+  transform: scale(0.96);
+}
+
+.amenity-ribbon-icon {
+  font-size: 20px;
+}
+
+.amenity-ribbon-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: center;
+}

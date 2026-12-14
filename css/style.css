@@ -1,0 +1,739 @@
+/* ==========================================================================
+   style.css - ระบบติดตามงานซ่อมคอมพิวเตอร์ (Computer Repair Tracking System)
+   Style: Ultra-Deep Glassmorphism + Kinetic Lines
+   Color Palette: ขาว (White) - น้ำเงิน (Blue) - เหลือง (Yellow) - แดง (Red)
+   พร้อมระบบ Smooth Amenities (สิ่งอำนวยความสะดวกแบบลื่นไหล)
+   ========================================================================== */
+
+:root {
+  /* ==========================================
+     1. COLOR PALETTE: ขาว - น้ำเงิน - เหลือง - แดง
+     ========================================== */
+  
+  /* ขาว (Pure White & Frosted Light Surfaces) */
+  --color-white: #FFFFFF;
+  --color-pearl: #F8FAFC;
+  --color-slate-50: #F1F5F9;
+  --color-slate-100: #E2E8F0;
+
+  /* น้ำเงิน (Tech Blue & Electric Cobalt) */
+  --primary-color: #2563EB;          /* Royal Tech Blue */
+  --primary-dark: #1E40AF;           /* Deep Cobalt */
+  --primary-navy: #1E3A8A;           /* Dark Navy */
+  --primary-electric: #3B82F6;       /* Radiant Electric Blue */
+  --primary-light: #60A5FA;          /* Sky Blue Accent */
+  --primary-bg: #EFF6FF;             /* Light Blue Tint */
+  --primary-glass: rgba(37, 99, 235, 0.14);
+  --primary-glow: 0 0 20px rgba(37, 99, 235, 0.45);
+
+  /* เหลือง (Solar Yellow & Amber Energy) */
+  --yellow-color: #F59E0B;           /* Vivid Solar Amber */
+  --yellow-bright: #FBBF24;          /* Radiant Golden Yellow */
+  --yellow-dark: #D97706;            /* Deep Ochre */
+  --yellow-bg: #FFFBEB;              /* Soft Warm Tint */
+  --yellow-glass: rgba(245, 158, 11, 0.16);
+  --yellow-glow: 0 0 20px rgba(245, 158, 11, 0.45);
+
+  /* แดง (Crimson Flame & Urgent Alert) */
+  --danger-color: #EF4444;           /* Crimson Flame Red */
+  --danger-crimson: #DC2626;         /* Deep Scarlet */
+  --danger-dark: #B91C1C;            /* Dark Ruby */
+  --danger-bg: #FEF2F2;              /* Soft Rose Tint */
+  --danger-glass: rgba(239, 68, 68, 0.16);
+  --danger-glow: 0 0 20px rgba(239, 68, 68, 0.5);
+
+  /* สถานะงานซ่อม */
+  --status-received: #64748B;
+  --status-inspecting: #2563EB;
+  --status-waiting-parts: #D97706;
+  --status-waiting-quote: #EAB308;
+  --status-repairing: #2563EB;
+  --status-completed: #10B981;
+  --status-closed: #475569;
+
+  /* ข้อความและพื้นผิว */
+  --text-main: #0F172A;              /* High contrast deep slate */
+  --text-secondary: #334155;         /* Medium slate */
+  --text-muted: #64748B;             /* Subdued slate */
+  --text-inverted: #FFFFFF;
+
+  /* ==========================================
+     2. DEEP & VIVID GLASSMORPHISM TOKENS (เพิ่มความเป็นกระจกเต็มขั้น)
+     ========================================== */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+  --glass-bg-card: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+  --glass-bg-card-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --glass-bg-solid: rgba(255, 255, 255, 0.85);
+  --glass-bg-dark: rgba(15, 23, 42, 0.82);
+  --glass-blur: blur(24px) saturate(200%);
+  --glass-blur-sm: blur(14px) saturate(180%);
+  --glass-blur-lg: blur(34px) saturate(220%);
+  --glass-border: 1.5px solid rgba(255, 255, 255, 0.82);
+  --glass-border-subtle: 1px solid rgba(255, 255, 255, 0.65);
+  --glass-border-blue: 1.5px solid rgba(96, 165, 250, 0.5);
+  --glass-specular: inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1px 0 rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 14px 38px 0 rgba(15, 23, 42, 0.1), 0 2px 6px 0 rgba(15, 23, 42, 0.05), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow-lg: 0 25px 50px -8px rgba(15, 23, 42, 0.18), 0 8px 16px -4px rgba(15, 23, 42, 0.08), inset 0 2px 2px 0 rgba(255, 255, 255, 1);
+
+  /* ==========================================
+     3. KINETIC LINES TOKENS
+     ========================================== */
+  --kinetic-line-multi: linear-gradient(90deg, #2563EB 0%, #3B82F6 25%, #F59E0B 50%, #EF4444 75%, #2563EB 100%);
+  --kinetic-line-blue: linear-gradient(90deg, #1E40AF, #3B82F6, #60A5FA);
+  --kinetic-line-yellow: linear-gradient(90deg, #D97706, #F59E0B, #FBBF24);
+  --kinetic-line-red: linear-gradient(90deg, #B91C1C, #EF4444, #F87171);
+  --kinetic-speed: 3.5s;
+
+  /* Typography & Radius */
+  --font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Dimensions */
+  --max-app-width: 480px;
+  --bottom-nav-height: 68px;
+  --header-height: 62px;
+  --amenities-dock-height: 48px;
+
+  /* Smooth Easing Functions */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-smooth: all 0.28s var(--ease-smooth);
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base Body with Deep Cyber Mesh Background */
+body {
+  font-family: var(--font-family);
+  background-color: #080D1A;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 90% 30%, rgba(245, 158, 11, 0.25) 0%, transparent 42%),
+    radial-gradient(circle at 20% 75%, rgba(239, 68, 68, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(59, 130, 246, 0.3) 0%, transparent 45%),
+    linear-gradient(to right, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   4. KINETIC KEYFRAMES & ANIMATIONS
+   ========================================================================== */
+@keyframes kineticStream {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes kineticPulseLine {
+  0%, 100% { opacity: 0.85; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1.02); filter: brightness(1.25); }
+}
+
+@keyframes kineticLaserRun {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes kineticFloatSmooth {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes kineticGlowRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+  50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+}
+
+@keyframes kineticGlowYellow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+}
+
+@keyframes kineticGlowRed {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+  50% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+}
+
+@keyframes kineticShimmerSlide {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+/* Ambient Floating Luminous Background Orbs */
+@keyframes orbFloatA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, 35px) scale(1.12); }
+}
+
+@keyframes orbFloatB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -25px) scale(1.08); }
+}
+
+/* Kinetic Stream Line Element */
+.kinetic-stream-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--kinetic-line-multi);
+  background-size: 200% 100%;
+  animation: kineticStream var(--kinetic-speed) linear infinite;
+  position: relative;
+  z-index: 60;
+}
+
+/* ==========================================================================
+   5. TOP SIMULATION DISCLAIMER BAR (Frosted Dark Glass + Kinetic Line)
+   ========================================================================== */
+.simulation-disclaimer-banner {
+  width: 100%;
+  background: rgba(11, 17, 32, 0.82);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  color: #F8FAFC;
+  padding: 8px 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+  position: sticky;
+  top: 0;
+}
+
+.sim-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.sim-tag {
+  background: linear-gradient(135deg, var(--yellow-color), #FBBF24);
+  color: #000;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.sim-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.role-switcher-select {
+  background: rgba(30, 41, 59, 0.75);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: var(--transition-smooth);
+}
+
+.role-switcher-select:focus,
+.role-switcher-select:hover {
+  outline: none;
+  border-color: var(--primary-electric);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+}
+
+.dual-screen-toggle-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-electric));
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.4);
+}
+
+.dual-screen-toggle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.6);
+  background: linear-gradient(135deg, var(--primary-electric), #60A5FA);
+}
+
+/* ==========================================================================
+   6. DEVICE WRAPPER (with Vivid Internal Luminous Orbs for Real Glass Refraction)
+   ========================================================================== */
+.device-wrapper {
+  width: 100%;
+  max-width: var(--max-app-width);
+  min-height: 100vh;
+  background-color: #F1F5F9;
+  /* Multi-colored luminous ambient background so frosted glass visibly refracts! */
+  background-image: 
+    radial-gradient(circle at 10% 12%, rgba(37, 99, 235, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 90% 25%, rgba(245, 158, 11, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 18% 68%, rgba(239, 68, 68, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 86% 82%, rgba(59, 130, 246, 0.30) 0%, transparent 48%),
+    linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
+  background-attachment: fixed;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 35px 75px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: max-width 0.35s var(--ease-smooth);
+  overflow: hidden;
+}
+
+/* Subtle Kinetic Border Overlay for Device */
+.device-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--kinetic-line-multi);
+  background-size: 200% 100%;
+  animation: kineticStream var(--kinetic-speed) linear infinite;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   7. APP HEADER (Frosted Glass Header with High Blur & Inner Glow)
+   ========================================================================== */
+.app-header {
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-btn {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  color: var(--text-main);
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--primary-electric);
+  color: var(--primary-color);
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+}
+
+.header-btn:active {
+  transform: scale(0.96);
+}
+
+.header-title-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.header-role-sub {
+  font-size: 11px;
+  color: var(--primary-color);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notif-badge-btn {
+  position: relative;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--danger-color);
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-white);
+  animation: kineticGlowRed 2s infinite;
+}
+
+/* ==========================================================================
+   8. MAIN CONTENT AREA & SMOOTH VIEWS
+   ========================================================================== */
+.app-content {
+  flex: 1;
+  padding: 16px;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--amenities-dock-height) + 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 10;
+}
+
+.view {
+  display: none;
+  animation: smoothViewFade 0.3s var(--ease-smooth);
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes smoothViewFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   9. BOTTOM NAVIGATION BAR (Vivid Frosted Glass + Kinetic Line)
+   ========================================================================== */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bottom-nav-height);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 10px;
+  box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  z-index: 50;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 8px 4px;
+  cursor: pointer;
+  gap: 3px;
+  transition: var(--transition-smooth);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.bottom-nav-item .nav-icon {
+  font-size: 20px;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.bottom-nav-item:hover {
+  color: var(--primary-electric);
+}
+
+.bottom-nav-item:hover .nav-icon {
+  transform: translateY(-2px);
+}
+
+.bottom-nav-item.active {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.bottom-nav-item.active .nav-icon {
+  transform: scale(1.18) translateY(-1px);
+}
+
+/* Kinetic indicator dot on active bottom nav */
+.bottom-nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 16px;
+  height: 3px;
+  background: var(--primary-color);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.7);
+}
+
+/* ==========================================================================
+   10. SMOOTH AMENITIES FLOATING BAR & DOCK (Frosted Glass Dock)
+   ========================================================================== */
+.smooth-amenities-dock {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: calc(var(--max-app-width) - 28px);
+  z-index: 46;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.amenities-pill-container {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 45px rgba(37, 99, 235, 0.22), inset 0 2px 2px rgba(255, 255, 255, 1);
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  transition: var(--transition-smooth);
+}
+
+.amenities-pill-container:hover {
+  box-shadow: 0 22px 50px rgba(37, 99, 235, 0.3), inset 0 2px 2px rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* Main Amenities Trigger Button */
+.amenities-main-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-electric));
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.amenities-main-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(30deg);
+  animation: kineticShimmerSlide 3.5s infinite;
+}
+
+.amenities-main-btn:hover {
+  transform: scale(1.04);
+}
+
+.amenities-main-btn:active {
+  transform: scale(0.97);
+}
+
+.amenities-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.amenities-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-color);
+  border-color: var(--primary-electric);
+  transform: scale(1.12);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.amenities-mini-btn.sos-btn {
+  background: rgba(254, 242, 242, 0.85);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--danger-color);
+}
+
+.amenities-mini-btn.sos-btn:hover {
+  background: var(--danger-color);
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.55);
+}
+
+/* Floating Quick Action Button (FAB) */
+.fab-create-ticket {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 12px);
+  right: calc(50% - var(--max-app-width) / 2 + 16px);
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-electric));
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-full);
+  padding: 11px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.5), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  z-index: 45;
+  transition: var(--transition-smooth);
+}
+
+.fab-create-ticket:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 18px 36px -4px rgba(37, 99, 235, 0.6);
+}
+
+.fab-create-ticket:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   11. AMBIENT LUMINOUS GLASS ORBS (ฉากหลังเรืองแสงสำหรับสร้างมิติการหักเหของกระจก)
+   ========================================================================== */
+.glass-ambient-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.glass-orb-blue {
+  width: 230px;
+  height: 230px;
+  top: 40px;
+  left: -50px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.8) 0%, rgba(30, 58, 138, 0.3) 70%, transparent 100%);
+  animation: orbFloatA 8s ease-in-out infinite alternate;
+}
+
+.glass-orb-yellow {
+  width: 200px;
+  height: 200px;
+  top: 250px;
+  right: -40px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.7) 0%, rgba(217, 119, 6, 0.25) 70%, transparent 100%);
+  animation: orbFloatB 10s ease-in-out infinite alternate;
+}
+
+.glass-orb-red {
+  width: 210px;
+  height: 210px;
+  bottom: 240px;
+  left: -30px;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.6) 0%, rgba(185, 28, 28, 0.2) 70%, transparent 100%);
+  animation: orbFloatA 9s ease-in-out infinite alternate-reverse;
+}
+
+.glass-orb-cyan {
+  width: 220px;
+  height: 220px;
+  bottom: 50px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, rgba(37, 99, 235, 0.25) 70%, transparent 100%);
+  animation: orbFloatB 11s ease-in-out infinite alternate-reverse;
+}
